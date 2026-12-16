@@ -27,7 +27,7 @@ def controle_unicite(df):
 
 # 3. VALIDITÉ : valeurs impossibles selon des règles métier
 def controle_validite(df):
-    age_invalide = df[(df["age"] < 0) | (df["age"] > 120)]
+    age_invalide = df[(df["age"] < 1) | (df["age"] > 120)]
     salaire_invalide = df[df["salaire"] <= 0]
     emails = df["email"].dropna()
     email_invalide = df.loc[emails[~emails.str.match(EMAIL_REGEX)].index]
